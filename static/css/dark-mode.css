@@ -1,0 +1,38 @@
+/*
+  Dark mode overrides.
+
+  Activated by setting `data-theme="dark"` on the <html> element
+  (see /static/js/theme.js). Only overrides the CSS custom properties
+  defined in style.css -- every component automatically re-themes.
+*/
+
+[data-theme="dark"] {
+    --color-bg: #12141a;
+    --color-bg-alt: #1a1d24;
+    --color-surface: #1e2129;
+    --color-border: #2c303a;
+    --color-text: #e7e9ee;
+    --color-text-muted: #9aa0ab;
+    --color-primary: #818cf8;
+    --color-primary-hover: #6366f1;
+    --color-primary-contrast: #12141a;
+    --color-accent: #22d3ee;
+    --color-danger: #f87171;
+    --color-danger-hover: #ef4444;
+    --color-success: #4ade80;
+    --color-ai: #a78bfa;
+    --color-ai-hover: #8b5cf6;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .post-view-body pre,
+[data-theme="dark"] .markdown-preview pre {
+    background: #0d0e12;
+}
+
+[data-theme="dark"] .toast {
+    color: var(--color-bg);
+}

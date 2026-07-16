@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container empty-state">
+    <h1>404</h1>
+    <p>We couldn't find the page you were looking for.</p>
+    <a href="/" class="btn btn-primary">Back to Home</a>
+</section>
+{% endblock %}

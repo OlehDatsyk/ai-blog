@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}{% if post_id %}Edit Post{% else %}New Post{% endif %} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container editor-page" data-post-id="{{ post_id or '' }}">
+    <div class="editor-header">
+        <h1 id="editor-heading">{% if post_id %}Edit Post{% else %}New Post{% endif %}</h1>
+        <div class="editor-header-actions">
+            <span id="editor-save-status" class="save-status"></span>
+            <label class="switch">
+                <input type="checkbox" id="editor-publish-toggle">
+                <span class="switch-slider"></span>
+                <span class="switch-label">Published</span>
+            </label>
+            <button id="editor-save-btn" class="btn btn-primary">Save Post</button>
+            {% if post_id %}
+            <button id="editor-delete-btn" class="btn btn-danger">Delete</button>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="ai-toolbar">
+        <span class="ai-toolbar-label">✨ AI Tools:</span>
+        <button class="btn btn-ai" id="ai-generate-article-btn" type="button">Generate Article</button>
+        <button class="btn btn-ai" id="ai-improve-writing-btn" type="button">Improve Writing</button>
+        <button class="btn btn-ai" id="ai-grammar-btn" type="button">Fix Grammar</button>
+        <button class="btn btn-ai" id="ai-seo-btn" type="button">SEO Optimize</button>
+        <button class="btn btn-ai" id="ai-titles-btn" type="button">Generate Titles</button>
+        <button class="btn btn-ai" id="ai-summary-btn" type="button">Generate Summary</button>
+        <button class="btn btn-ai" id="ai-tags-btn" type="button">Generate Tags</button>
+    </div>
+
+    <div class="editor-grid">
+        <div class="editor-main">
+            <label class="field-label" for="post-title">Title</label>
+            <input type="text" id="post-title" class="input input-title" placeholder="Your post title...">
+
+            <div class="editor-toolbar-row">
+                <label class="field-label" for="post-content">Content (Markdown)</label>
+                <div class="editor-view-toggle">
+                    <button type="button" class="view-toggle-btn active" data-view="split">Split</button>
+                    <button type="button" class="view-toggle-btn" data-view="write">Write</button>
+                    <button type="button" class="view-toggle-btn" data-view="preview">Preview</button>
+                </div>
+            </div>
+
+            <div class="editor-split" id="editor-split" data-view="split">
+                <textarea id="post-content" class="markdown-textarea" placeholder="Write your post in Markdown..."></textarea>
+                <div id="markdown-preview" class="markdown-preview"></div>
+            </div>
+        </div>
+
+        <aside class="editor-sidebar">
+            <div class="sidebar-section">
+                <h3>Organization</h3>
+                <label class="field-label" for="post-category">Category</label>
+                <select id="post-category" class="input"></select>
+
+                <label class="field-label" for="post-tags">Tags</label>
+                <input type="text" id="post-tags" class="input" placeholder="comma, separated, tags">
+                <p class="field-hint">Separate tags with commas. New tags are created automatically.</p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Excerpt</h3>
+                <textarea id="post-excerpt" class="input textarea-small" placeholder="Short summary shown in listings..."></textarea>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Cover Image</h3>
+                <input type="url" id="post-cover-image" class="input" placeholder="https://example.com/image.jpg">
+            </div>
+
+            <div class="sidebar-section">
+                <h3>SEO</h3>
+                <label class="field-label" for="post-seo-title">SEO Title</label>
+                <input type="text" id="post-seo-title" class="input" maxlength="60" placeholder="Search-friendly title...">
+                <label class="field-label" for="post-seo-description">SEO Description</label>
+                <textarea id="post-seo-description" class="input textarea-small" maxlength="300" placeholder="Meta description for search engines..."></textarea>
+                <div id="seo-keywords" class="seo-keywords"></div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<div id="ai-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="ai-modal-title">AI Assistant</h2>
+            <button class="modal-close" id="ai-modal-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body" id="ai-modal-body"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/editor.js"></script>
+<script src="/static/js/ai.js"></script>
+{% endblock %}
