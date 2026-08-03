@@ -1,707 +1,442 @@
-# INSTRUCTION.md - Running AI Blog From Scratch (For Absolute Beginners)
+# AI Blog - Complete Beginner's Guide
 
-Welcome! This guide assumes you have **never used Python, Visual Studio Code, Git, or Claude Code before**. Every step is spelled out - you cannot skip ahead by accident. Follow the sections in order.
+Welcome! This guide assumes you have **never** used Python, Git, Visual Studio Code, a terminal, virtual environments, FastAPI, or any API before. Every step is spelled out - nothing is assumed. Just follow along in order.
 
-Estimated total time: **45-75 minutes** the first time.
+If you get stuck at any point, jump to the [Troubleshooting](#troubleshooting) or [FAQ](#faq) section - most first-time problems are already answered there.
 
 ---
 
 ## Table of Contents
 
-1. [Installing Python](#1-installing-python)
-2. [Installing Visual Studio Code](#2-installing-visual-studio-code)
-3. [Installing Git](#3-installing-git)
-4. [Installing Claude Code](#4-installing-claude-code)
-5. [Signing in to Claude Code](#5-signing-in-to-claude-code)
-6. [Required VS Code Extensions](#6-required-vs-code-extensions)
-7. [Opening the Project](#7-opening-the-project)
-8. [Using the Integrated Terminal](#8-using-the-integrated-terminal)
-9. [Creating a Virtual Environment](#9-creating-a-virtual-environment)
-10. [Activating the Virtual Environment](#10-activating-the-virtual-environment)
-11. [Installing Dependencies](#11-installing-dependencies)
-12. [Configuring the .env File](#12-configuring-the-env-file)
-13. [Obtaining API Keys](#13-obtaining-api-keys)
-14. [Running the Application](#14-running-the-application)
-15. [Running Tests](#15-running-tests)
-16. [Using Claude Code to Edit Files](#16-using-claude-code-to-edit-files)
-17. [Using Claude Code to Generate Code](#17-using-claude-code-to-generate-code)
-18. [Using Claude Code to Debug](#18-using-claude-code-to-debug)
-19. [Using Claude Code to Refactor](#19-using-claude-code-to-refactor)
-20. [Creating Git Commits](#20-creating-git-commits)
-21. [Updating Dependencies](#21-updating-dependencies)
-22. [Common Errors](#22-common-errors)
-23. [Troubleshooting](#23-troubleshooting)
-24. [Project Architecture](#24-project-architecture)
-25. [Frequently Asked Questions](#25-frequently-asked-questions)
-26. [Recommended Next Steps](#26-recommended-next-steps)
+- [AI Blog - Complete Beginner's Guide](#ai-blog---complete-beginners-guide)
+  - [Table of Contents](#table-of-contents)
+  - [1. What This Project Is](#1-what-this-project-is)
+  - [2. Installing Python](#2-installing-python)
+    - [Windows](#windows)
+    - [macOS](#macos)
+  - [3. Installing Git](#3-installing-git)
+    - [Windows](#windows-1)
+    - [macOS](#macos-1)
+  - [4. Installing Visual Studio Code](#4-installing-visual-studio-code)
+  - [5. Recommended VS Code Extensions](#5-recommended-vs-code-extensions)
+  - [6. Opening the Project](#6-opening-the-project)
+  - [7. What Is a Virtual Environment (and Why You Need One)](#7-what-is-a-virtual-environment-and-why-you-need-one)
+  - [8. Creating the Virtual Environment](#8-creating-the-virtual-environment)
+  - [9. Activating the Virtual Environment](#9-activating-the-virtual-environment)
+  - [10. Installing Dependencies](#10-installing-dependencies)
+  - [11. Creating Your `.env` File](#11-creating-your-env-file)
+  - [12. Getting an OpenAI API Key](#12-getting-an-openai-api-key)
+  - [13. Running the Application](#13-running-the-application)
+  - [14. Using the One-Click Startup Scripts](#14-using-the-one-click-startup-scripts)
+  - [15. Testing the Application](#15-testing-the-application)
+  - [16. Using Every Feature](#16-using-every-feature)
+    - [Browsing the public blog](#browsing-the-public-blog)
+    - [The Dashboard (managing posts)](#the-dashboard-managing-posts)
+    - [The Editor (writing posts)](#the-editor-writing-posts)
+    - [AI-assisted writing features](#ai-assisted-writing-features)
+    - [Categories and Tags](#categories-and-tags)
+  - [Troubleshooting](#troubleshooting)
+  - [FAQ](#faq)
+  - [Common Mistakes](#common-mistakes)
+  - [Security Recommendations](#security-recommendations)
+  - [Next Learning Steps](#next-learning-steps)
 
 ---
 
-## 1. Installing Python
+## 1. What This Project Is
 
-Python is the programming language this project is written in. We need version **3.11 or newer**.
+AI Blog is a self-hosted blogging platform. You write posts in Markdown, organize them with categories and tags, and can use OpenAI's API to help generate articles, fix grammar, write SEO descriptions, and more. It runs on your own computer using a small local web server - nothing needs to be "deployed" for you to use it.
+
+It is built with:
+- **Python** - the programming language the whole backend is written in.
+- **FastAPI** - a Python framework for building web applications and APIs.
+- **SQLite** - a simple, file-based database (no separate database server needed).
+
+You do not need to understand any of these deeply to run the project - just follow the steps below.
+
+---
+
+## 2. Installing Python
+
+The project requires **Python 3.11 or newer**.
 
 ### Windows
-
-1. Go to **https://www.python.org/downloads/** in your web browser.
-2. Click the big yellow **"Download Python 3.x.x"** button.
-3. Open the downloaded file (usually in your `Downloads` folder).
-4. **Important**: On the first installer screen, check the box that says **"Add python.exe to PATH"** at the bottom before clicking anything else.
-
-   `[SCREENSHOT PLACEHOLDER: Python installer first screen with "Add python.exe to PATH" checkbox highlighted]`
-
-5. Click **"Install Now"** and wait for it to finish.
-6. Click **"Close"**.
+1. Go to [https://www.python.org/downloads/](https://www.python.org/downloads/).
+2. Click the yellow **Download Python** button (it auto-detects Windows).
+3. Run the downloaded installer.
+4. **Very important:** on the first installer screen, check the box **"Add python.exe to PATH"** at the bottom before clicking anything else.
+5. Click **Install Now** and wait for it to finish.
+6. Open a terminal (see [Section 6](#6-opening-the-project) if you're not sure how) and type:
+   ```
+   python --version
+   ```
+   You should see something like `Python 3.12.1`. If you see an error instead, see [Troubleshooting](#troubleshooting).
 
 ### macOS
+1. Go to [https://www.python.org/downloads/](https://www.python.org/downloads/).
+2. Download the macOS installer and run it, clicking through the default options.
+3. Open the **Terminal** app (press `Cmd + Space`, type "Terminal", press Enter).
+4. Type:
+   ```
+   python3 --version
+   ```
+   You should see something like `Python 3.12.1`.
 
-1. Go to **https://www.python.org/downloads/** in your web browser.
-2. Click **"Download Python 3.x.x"** (it will detect macOS automatically).
-3. Open the downloaded `.pkg` file.
-4. Click through the installer (**Continue -> Continue -> Agree -> Install**), entering your Mac password if prompted.
-5. Click **"Close"** when finished.
-
-### Verify the Installation
-
-Open a terminal (see [Section 8](#8-using-the-integrated-terminal) if you're not sure how) and type:
-
-```bash
-python3 --version
-```
-
-On Windows you can also try:
-
-```bash
-python --version
-```
-
-**Expected output:**
-
-```
-Python 3.11.7
-```
-
-(Any version `3.11.x` or higher is fine.) If you see a version number, Python is installed correctly.
-
----
-
-## 2. Installing Visual Studio Code
-
-Visual Studio Code (VS Code) is the code editor we'll use to open and work on this project.
-
-1. Go to **https://code.visualstudio.com/**.
-2. Click the **Download** button for your operating system (Windows or Mac).
-3. Open the downloaded installer.
-   - **Windows**: Run the `.exe` file, accept the license agreement, and click **Next** through the defaults, then **Install**.
-   - **macOS**: Open the downloaded `.zip`, drag `Visual Studio Code.app` into your **Applications** folder.
-4. Launch Visual Studio Code.
-
-   `[SCREENSHOT PLACEHOLDER: VS Code welcome screen on first launch]`
+> **Note for macOS:** on Mac, the command is always `python3`, not `python`. Keep this in mind throughout this guide - wherever you see `python`, macOS users should type `python3` unless you're already inside an activated virtual environment (Section 9 explains why that changes things).
 
 ---
 
 ## 3. Installing Git
 
-Git tracks changes to your code over time. Even if you never plan to collaborate with anyone, it's good practice to use it.
+Git lets you download ("clone") and version-control code. You may not strictly need it if you already have the project files, but it's worth having installed.
 
 ### Windows
-
-1. Go to **https://git-scm.com/download/win**. The download should start automatically.
-2. Run the installer. It's safe to click **Next** through every screen using the default options.
-3. Click **Install**, then **Finish**.
+1. Go to [https://git-scm.com/download/win](https://git-scm.com/download/win).
+2. Download and run the installer, accepting the default options throughout (they're fine for beginners).
+3. Open a terminal and type `git --version` to confirm it installed.
 
 ### macOS
-
-1. Open the **Terminal** app (press `Cmd + Space`, type "Terminal", press Enter).
-2. Type:
-
-   ```bash
+1. Open **Terminal** and type:
+   ```
    git --version
    ```
-
-3. If Git isn't installed, macOS will prompt you to install the **Command Line Developer Tools**. Click **Install** and wait for it to finish.
-
-### Verify the Installation
-
-In a terminal, type:
-
-```bash
-git --version
-```
-
-**Expected output:**
-
-```
-git version 2.43.0
-```
-
-(Any recent version is fine.)
+2. If Git isn't installed, macOS will prompt you to install the "Command Line Developer Tools" - click **Install** and wait for it to finish.
 
 ---
 
-## 4. Installing Claude Code
+## 4. Installing Visual Studio Code
 
-Claude Code is a command-line tool that lets you work with Claude directly from your terminal (including the one built into VS Code) to write, explain, debug, and refactor code.
+Visual Studio Code (VS Code) is a free code editor.
 
-1. Make sure **Node.js 18 or newer** is installed. Check with:
-
-   ```bash
-   node --version
-   ```
-
-   If you don't have Node.js, download it from **https://nodejs.org/** (choose the "LTS" version) and install it like any other application.
-
-2. Install Claude Code using npm (which comes with Node.js). Open a terminal and run:
-
-   ```bash
-   npm install -g @anthropic-ai/claude-code
-   ```
-
-3. Verify it installed correctly:
-
-   ```bash
-   claude --version
-   ```
-
-   **Expected output:** something like `1.x.x`.
-
-> Claude Code's installation steps can change over time. If the command above doesn't work, search for "Claude Code installation" or check `https://docs.claude.com` for the current instructions.
+1. Go to [https://code.visualstudio.com/](https://code.visualstudio.com/).
+2. Download the version for your operating system.
+3. Run the installer, accepting the default options.
+4. Open VS Code once to confirm it launches.
 
 ---
 
-## 5. Signing in to Claude Code
+## 5. Recommended VS Code Extensions
 
-1. In your terminal, navigate to any folder and type:
+Once VS Code is open, click the **Extensions** icon in the left sidebar (it looks like four squares) and install these:
 
-   ```bash
-   claude
-   ```
-
-2. The first time you run it, Claude Code will open a browser window (or print a URL to click) asking you to **log in with your Anthropic / Claude account**.
-
-   `[SCREENSHOT PLACEHOLDER: Claude Code browser login screen]`
-
-3. Log in with your existing Claude account, or create a new one if you don't have one yet.
-4. Once you see a confirmation in the browser, return to your terminal - Claude Code should now show a prompt like:
-
-   ```
-   >
-   ```
-
-   This means you're signed in and ready to chat with Claude directly from the terminal. Type `exit` or press `Ctrl+C` to leave for now - we'll use it properly once the project is open.
-
----
-
-## 6. Required VS Code Extensions
-
-Extensions add extra functionality to VS Code. Install these four:
-
-| Extension | Publisher | Purpose |
+| Extension | Publisher | Why you need it |
 |---|---|---|
-| **Python** | Microsoft | Python language support, debugging, IntelliSense |
-| **Pylance** | Microsoft | Fast, smart Python code completion |
-| **Ruff** | Astral Software | Fast Python linting/formatting (used by this project) |
-| **Claude Code** | Anthropic | Run Claude Code inside VS Code's terminal/sidebar |
+| Python | Microsoft | Syntax highlighting, autocomplete, and lets VS Code find your virtual environment |
+| Pylance | Microsoft | Better code intelligence for Python (usually installs automatically with the Python extension) |
+| Jinja | wholroyd (or similar) | Syntax highlighting for the `.html` template files in `app/templates/` |
 
-### How to install an extension
+To install any of these: type the name in the Extensions search box, click the entry, click **Install**.
+
+---
+
+## 6. Opening the Project
 
 1. Open VS Code.
-2. Click the **Extensions** icon in the left sidebar (it looks like four squares, one detached).
+2. Go to **File -> Open Folder...**
+3. Select the `ai-blog` project folder (the one containing `run.py`, `README.md`, `app/`, etc.) and click **Select Folder**.
+4. Open a terminal **inside VS Code**: go to **Terminal -> New Terminal** (or press `` Ctrl+` `` on Windows, `` Cmd+` `` on Mac). This opens a terminal already pointed at your project folder - you won't need to navigate anywhere.
 
-   `[SCREENSHOT PLACEHOLDER: VS Code left sidebar with Extensions icon highlighted]`
-
-3. Type the extension name (e.g. "Python") into the search box at the top.
-4. Click **Install** on the correct result (check the publisher name matches the table above).
-5. Repeat for all four extensions.
-
-This project also includes a `.vscode/extensions.json` file - once you open the project folder (next section), VS Code may show a notification offering to install all recommended extensions for you automatically. Click **Install All** if you see it.
+All commands in the rest of this guide are typed into that terminal panel.
 
 ---
 
-## 7. Opening the Project
+## 7. What Is a Virtual Environment (and Why You Need One)
 
-1. Extract/copy the `ai-blog` project folder somewhere easy to find, such as your Desktop or Documents folder.
-2. Open VS Code.
-3. Go to **File -> Open Folder...** (macOS: **File -> Open...**).
-4. Select the `ai-blog` folder and click **Open** (or **Select Folder**).
+A **virtual environment** ("venv") is an isolated, private copy of Python just for this project. Without one, every Python package you install goes into one shared, global location on your computer - which causes version conflicts between different projects over time.
 
-   `[SCREENSHOT PLACEHOLDER: VS Code File > Open Folder menu]`
-
-5. You should now see the project's files and folders in the left-hand **Explorer** panel - `app/`, `tests/`, `README.md`, and so on.
+A virtual environment solves this by giving each project its own private set of installed packages, completely separate from your system Python and from other projects. This project is set up to use one, and it's standard practice for all Python projects.
 
 ---
 
-## 8. Using the Integrated Terminal
+## 8. Creating the Virtual Environment
 
-Almost everything from here on happens in VS Code's **integrated terminal** - a terminal window built right into the editor.
-
-1. Open it with the menu: **Terminal -> New Terminal**.
-   - Or use the keyboard shortcut: `` Ctrl + ` `` (Windows/Linux) or `` Cmd + ` `` (macOS).
-
-   `[SCREENSHOT PLACEHOLDER: VS Code integrated terminal panel open at the bottom]`
-
-2. A panel opens at the bottom of the screen with a command prompt. This terminal automatically starts in your project's root folder (`ai-blog/`).
-3. Every command in the rest of this guide should be typed into this terminal, followed by pressing **Enter**.
-
----
-
-## 9. Creating a Virtual Environment
-
-A **virtual environment** is an isolated space for this project's Python packages, so they don't interfere with other Python projects on your computer.
-
-In the integrated terminal, run:
+In the VS Code terminal, from inside the project folder, run:
 
 **Windows:**
-```bash
+```
 python -m venv .venv
 ```
 
 **macOS:**
-```bash
+```
 python3 -m venv .venv
 ```
 
-This creates a new folder named `.venv` inside your project. You'll only need to run this command **once** per project.
-
-**Expected output:** No output at all if it succeeds - you'll just see your prompt again. A new `.venv` folder will appear in the Explorer sidebar (you may need to click the refresh icon, or it may be hidden - that's expected, see [.gitignore](.gitignore)).
+This creates a new folder named `.venv` inside your project. That folder contains a private copy of Python and will hold every package you install in the next steps. You only need to do this once - if `.venv` already exists, skip this step.
 
 ---
 
-## 10. Activating the Virtual Environment
+## 9. Activating the Virtual Environment
 
-"Activating" tells your terminal to use the isolated Python environment you just created.
+"Activating" tells your terminal to use the private Python inside `.venv` instead of your system Python.
 
 **Windows (Command Prompt or PowerShell):**
-```bash
+```
 .venv\Scripts\activate
 ```
 
-**macOS / Linux:**
-```bash
+**macOS / Linux (bash or zsh):**
+```
 source .venv/bin/activate
 ```
 
-**Expected output:** Your terminal prompt will change to show `(.venv)` at the beginning, like this:
-
+You'll know it worked because your terminal prompt will now start with `(.venv)`, for example:
 ```
-(.venv) yourname@computer ai-blog %
+(.venv) C:\Users\you\ai-blog>
 ```
 
-You must activate the virtual environment **every time** you open a new terminal window to work on this project. If you ever see `ModuleNotFoundError` when running the app, the most likely cause is a forgotten activation step - see [Section 22](#22-common-errors).
-
-> **Windows PowerShell users**: if you see an error about "running scripts is disabled on this system", run this once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` and choose "Y" when prompted, then try activating again.
+You need to activate the virtual environment **every time you open a new terminal** to work on this project. (The startup scripts in [Section 14](#14-using-the-one-click-startup-scripts) do this for you automatically.)
 
 ---
 
-## 11. Installing Dependencies
+## 10. Installing Dependencies
 
-With your virtual environment **activated** (you should see `(.venv)` in your prompt), install all the Python packages this project needs:
+With the virtual environment activated (you should see `(.venv)` in your prompt), install all the packages the project needs:
 
-```bash
+```
 pip install -r requirements.txt
 ```
 
-This reads the `requirements.txt` file and downloads every package listed (FastAPI, Uvicorn, SQLAlchemy, the OpenAI SDK, and more).
+This reads the `requirements.txt` file and installs everything listed there (FastAPI, Uvicorn, SQLAlchemy, the OpenAI SDK, and more), all inside your `.venv` folder. This may take a minute or two the first time.
 
-**Expected output:** A long list of lines ending in something like:
+---
+
+## 11. Creating Your `.env` File
+
+The application reads its configuration (like your OpenAI API key) from a file named `.env` in the project's root folder. This file is intentionally **not** shared or committed to version control, because it can contain secret keys - you create your own copy locally.
+
+1. In the project root folder, create a new file named exactly `.env` (VS Code: right-click the file explorer -> **New File** -> type `.env`).
+2. Paste in the following, then fill in your own values where noted:
+
+```env
+# --- General ----------------------------------------------------
+APP_NAME=AI Blog
+APP_ENV=development
+DEBUG=true
+HOST=127.0.0.1
+PORT=8000
+
+# --- Database -----------------------------------------------------
+# Leave as-is unless you know you need something else.
+DATABASE_URL=sqlite:///data/blog.db
+
+# --- OpenAI (required for AI features) -----------------------------
+# Get your key from https://platform.openai.com/api-keys
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
+
+# --- Security -------------------------------------------------------
+# Change this to a long, random string if you ever share this app with others.
+SECRET_KEY=change-this-secret-key-in-production
+
+# --- Pagination -------------------------------------------------------
+POSTS_PER_PAGE=9
+```
+
+3. Save the file.
+
+> The app will still run without an `OPENAI_API_KEY` - you just won't be able to use the AI-assisted writing features until you add one (see next section).
+
+---
+
+## 12. Getting an OpenAI API Key
+
+The AI writing features (article generation, grammar correction, SEO suggestions, etc.) call OpenAI's API, which requires an API key tied to an OpenAI account with billing set up.
+
+1. Go to [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys).
+2. Sign up or log in.
+3. Click **Create new secret key**, give it a name, and copy the key immediately (OpenAI only shows it once).
+4. Paste it into your `.env` file as the value of `OPENAI_API_KEY`, with no quotes and no spaces:
+   ```
+   OPENAI_API_KEY=sk-abc123...yourrealkey
+   ```
+5. Save the file.
+
+Using this API costs money based on usage (OpenAI bills per request based on the model and length of content). Check [OpenAI's pricing page](https://openai.com/api/pricing/) before heavy use, and see [Security Recommendations](#security-recommendations) below for keeping your key safe.
+
+---
+
+## 13. Running the Application
+
+With your virtual environment activated and dependencies installed, run:
 
 ```
-Successfully installed fastapi-0.115.6 uvicorn-0.34.0 sqlalchemy-2.0.36 ... openai-1.59.6
-```
-
-This step needs an internet connection and may take one to three minutes.
-
----
-
-## 12. Configuring the .env File
-
-The `.env` file holds your personal settings and secret keys - it is never uploaded to GitHub (it's listed in `.gitignore`).
-
-1. In the integrated terminal, copy the example file:
-
-   **Windows:**
-   ```bash
-   copy .env.example .env
-   ```
-
-   **macOS:**
-   ```bash
-   cp .env.example .env
-   ```
-
-2. Open the new `.env` file in VS Code by clicking it in the Explorer sidebar, or run:
-
-   ```bash
-   code .env
-   ```
-
-3. Find the line that says:
-
-   ```
-   OPENAI_API_KEY=sk-your-openai-api-key-here
-   ```
-
-4. Replace `sk-your-openai-api-key-here` with your real OpenAI API key (see the next section for how to get one).
-5. Save the file (`Ctrl+S` / `Cmd+S`).
-
-**You can run the app without an OpenAI key** - every blogging feature works fine. Only the AI Tools buttons in the editor will show an error until a key is added.
-
----
-
-## 13. Obtaining API Keys
-
-This project uses the **OpenAI API** for its AI writing features.
-
-1. Go to **https://platform.openai.com/signup** and create an account (or log in if you already have one).
-2. Once logged in, go to **https://platform.openai.com/api-keys**.
-3. Click **"Create new secret key"**.
-
-   `[SCREENSHOT PLACEHOLDER: OpenAI dashboard "Create new secret key" button]`
-
-4. Give it a name (e.g. "ai-blog-local") and click **Create secret key**.
-5. **Copy the key immediately** - OpenAI only shows it to you once. It will look like `sk-proj-...`.
-6. Paste it into your `.env` file as described in [Section 12](#12-configuring-the-env-file).
-7. OpenAI requires a small amount of **billing credit** on your account for API usage (separate from any ChatGPT subscription). Add a payment method at **https://platform.openai.com/settings/organization/billing** if you haven't already. Article generation and other AI features typically cost a fraction of a cent per request with the default `gpt-4o-mini` model.
-
-> **Never commit your `.env` file or share your API key.** Treat it like a password.
-
----
-
-## 14. Running the Application
-
-You have two ways to start the app.
-
-### Option A: One-click startup scripts (easiest)
-
-- **Windows**: Double-click `Start App.bat` in the project folder (in File Explorer, not VS Code).
-- **macOS**: Double-click `Start App (Mac).command` in the project folder (in Finder, not VS Code). The first time, macOS may warn that the file is from an "unidentified developer" - right-click it and choose **Open**, then confirm.
-
-These scripts automatically create the virtual environment, install dependencies, check your `.env` file, and start the server for you.
-
-### Option B: Manual, from the terminal
-
-With your virtual environment activated ([Section 10](#10-activating-the-virtual-environment)):
-
-```bash
 python run.py
 ```
 
-**Expected output:**
+*(macOS: use `python run.py` too - once the virtual environment is activated, `python` correctly points at the venv's Python, even on Mac.)*
 
+You should see output like:
 ```
 Starting AI Blog at http://127.0.0.1:8000
 Press CTRL+C to stop the server.
-
-INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-INFO:     Started reloader process
-INFO:     Application startup complete.
 ```
 
-### Viewing the site
+Open your web browser and go to: **[http://127.0.0.1:8000](http://127.0.0.1:8000)**
 
-Open your web browser and go to:
-
-```
-http://127.0.0.1:8000
-```
-
-You should see the AI Blog homepage. Try:
-
-- **http://127.0.0.1:8000/dashboard** - manage posts
-- **http://127.0.0.1:8000/editor** - write a new post
-- **http://127.0.0.1:8000/docs** - interactive API documentation
-
-To stop the server, click back into the terminal and press `Ctrl+C`.
+You should see the AI Blog homepage. To stop the server at any time, click back into the terminal and press `Ctrl+C`.
 
 ---
 
-## 15. Running Tests
+## 14. Using the One-Click Startup Scripts
 
-This project includes an automated test suite that checks the API works correctly, without needing a real OpenAI key or internet connection.
+Once you've done the setup above at least once, you can use the included startup scripts to launch the app without typing any commands:
 
-With your virtual environment activated:
+- **Windows:** double-click `Start App.bat`
+- **macOS:** double-click `Start App (Mac).command`
+  - The first time you run it, macOS may block it as being from an "unidentified developer." If so: right-click the file -> **Open** -> click **Open** again in the confirmation dialog. You only need to do this once.
 
-```bash
+Both scripts automatically:
+1. Check that Python is installed.
+2. Create the virtual environment if it doesn't exist yet.
+3. Activate it.
+4. Install any missing dependencies.
+5. Check whether a `.env` file exists (and warn you if it doesn't).
+6. Start the application and tell you the URL to open.
+
+If something goes wrong, the terminal window stays open so you can read the error message instead of it flashing shut.
+
+---
+
+## 15. Testing the Application
+
+The project includes an automated test suite that checks the API works correctly, without touching your real data or calling the real OpenAI API.
+
+With your virtual environment activated, run:
+
+```
 pytest
 ```
 
-**Expected output:**
-
+You should see output ending in something like:
 ```
-======================== test session starts =========================
-collected 40 items
-
-tests/test_ai.py ..........                                      [ 25%]
-tests/test_categories.py .....                                   [ 37%]
-tests/test_posts.py ..........                                   [ 62%]
-tests/test_search.py ........                                    [ 82%]
-tests/test_tags.py .....                                         [100%]
-
-========================= 40 passed in 2.10s ==========================
+==================== XX passed in X.XXs ====================
 ```
 
-If everything passes, your setup is working correctly. Run this command any time after making changes to confirm you haven't broken anything.
+If any tests fail, it usually means a dependency didn't install correctly - try re-running `pip install -r requirements.txt` and testing again.
 
 ---
 
-## 16. Using Claude Code to Edit Files
+## 16. Using Every Feature
 
-Claude Code can read and modify files in your project directly from the terminal.
+### Browsing the public blog
+- Go to `http://127.0.0.1:8000/` to see all **published** posts.
+- Click a post to read it, filter by category or tag using the sidebar, or use the search bar.
 
-1. Open the integrated terminal in VS Code ([Section 8](#8-using-the-integrated-terminal)).
-2. Make sure you're in the project root (`ai-blog/`), then start Claude Code:
+### The Dashboard (managing posts)
+- Go to `http://127.0.0.1:8000/dashboard`.
+- This shows every post (published and drafts), with counts and quick actions: **Edit**, **View**, **Publish/Unpublish**, and **Delete**.
+- Use the search box and status filter at the top to narrow the list.
 
-   ```bash
-   claude
-   ```
+> ⚠️ There is currently no login required to reach the dashboard or make changes - see [Security Recommendations](#security-recommendations) before using this anywhere other than your own computer.
 
-3. Ask it to make a change in plain English, for example:
+### The Editor (writing posts)
+- Go to `http://127.0.0.1:8000/editor` to start a new post, or click **Edit** on any post from the dashboard.
+- Write in Markdown on the left; a live preview renders on the right.
+- Fill in a category, tags, excerpt, cover image URL, and SEO fields as needed.
+- Toggle **Published** to make it visible on the public site, or leave it off to save as a draft.
+- Click **Save**.
 
-   ```
-   Open app/templates/base.html and change the footer text to include a link to my GitHub profile.
-   ```
+### AI-assisted writing features
+Inside the editor, look for the AI actions toolbar (requires `OPENAI_API_KEY` to be set in `.env`):
+- **Generate Article** - writes a full draft (title + body) from a topic you describe.
+- **Improve Writing** - rewrites your current draft for clarity and flow.
+- **Fix Grammar** - corrects spelling/grammar/punctuation while preserving your meaning.
+- **Optimize SEO** - generates an SEO title, meta description, and suggested keywords.
+- **Generate Titles** - suggests several alternative titles based on your content.
+- **Generate Summary** - writes a short excerpt/summary.
+- **Generate Tags** - suggests relevant tags based on your content.
 
-4. Claude Code will show you a **diff** (the exact lines it wants to add/remove) before changing anything.
+If you see an error saying the AI service isn't configured, double check `OPENAI_API_KEY` is set correctly in `.env` and that you've restarted the app after editing it (environment variables are only read when the app starts).
 
-   `[SCREENSHOT PLACEHOLDER: Claude Code terminal showing a proposed diff]`
-
-5. Review the change, then approve it (usually by typing `y` or pressing Enter, depending on the prompt shown).
-
----
-
-## 17. Using Claude Code to Generate Code
-
-You can ask Claude Code to add entirely new features. Example prompts to try on this project:
-
-```
-Add a "reading list" feature: a new API endpoint that lets a user bookmark
-posts to read later, stored in a new SQLite table.
-```
-
-```
-Add an RSS feed endpoint at /rss.xml that lists the 20 most recent published posts.
-```
-
-Claude Code will:
-1. Explore the relevant files (e.g. `app/models.py`, `app/routers/`) to understand the existing patterns.
-2. Propose new/changed files.
-3. Let you review and approve each change before writing it to disk.
-
-**Tip:** The more specific your request, the better the result. Mention exact file names or existing patterns you want followed (e.g. "follow the same style as `app/routers/posts.py`").
+### Categories and Tags
+Categories and tags are created inline as you write posts in the editor - you don't need to pre-create them anywhere else.
 
 ---
 
-## 18. Using Claude Code to Debug
+## Troubleshooting
 
-If you hit an error, copy the **full error message** (including the traceback) and paste it into Claude Code:
+**"python is not recognized as an internal or external command" (Windows)**
+Python wasn't added to your PATH during installation. Re-run the Python installer, and make sure you check **"Add python.exe to PATH"** this time. Restart your terminal afterward.
 
-```
-I got this error when running `pytest`. Can you find and fix the problem?
+**"command not found: python" (macOS)**
+Use `python3` instead of `python` outside of an activated virtual environment.
 
-[paste the full traceback here]
-```
+**`pip install -r requirements.txt` fails or hangs**
+- Check your internet connection.
+- Make sure your virtual environment is activated (you should see `(.venv)` in your prompt) before running `pip install`.
+- Try again - package registries occasionally have brief outages.
 
-Claude Code can read your source files, locate the bug, explain what went wrong, and propose a fix - again, always showing you a diff before changing anything.
+**The app starts but AI features return an error**
+- Confirm `OPENAI_API_KEY` is set in `.env` with no quotes and no extra spaces.
+- Confirm the key is still valid and your OpenAI account has billing enabled.
+- Restart the app after editing `.env` - settings are only loaded on startup.
 
-You can also ask it to add debugging output temporarily:
+**"Address already in use" / port 8000 already taken**
+Another program (possibly a previous, still-running copy of this app) is using port 8000. Either stop that process, or change `PORT=8000` to a different number (e.g. `8001`) in your `.env` file and restart.
 
-```
-Add a print statement in app/crud.py's create_post function so I can see
-what slug is being generated, then remove it once I confirm the fix works.
-```
+**Double-clicking `Start App (Mac).command` does nothing, or shows a security warning**
+Right-click the file -> **Open** -> confirm **Open** in the dialog that appears. macOS only asks this once per file.
 
----
+**The database seems to have "lost" my posts**
+Check that `DATABASE_URL` in `.env` still points at the same file (`sqlite:///data/blog.db` by default). If you changed it, delete or point it back to your original file. The database lives at `data/blog.db` and is created automatically the first time you run the app.
 
-## 19. Using Claude Code to Refactor
-
-"Refactoring" means improving the structure of existing code without changing its behavior. Example prompts:
-
-```
-Refactor app/crud.py's list_posts function to reduce duplication between
-the category and tag filtering logic.
-```
-
-```
-The generate_article function in app/ai/service.py makes two separate API
-calls (one for the title, one for the content). Refactor it to combine
-them into a single call if that would be more efficient, and explain the
-trade-offs.
-```
-
-After any refactor, always run the test suite ([Section 15](#15-running-tests)) to confirm nothing broke.
+**Tests fail with import errors**
+Make sure you're running `pytest` from the project's root folder (the one containing `pyproject.toml`), with the virtual environment activated.
 
 ---
 
-## 20. Creating Git Commits
+## FAQ
 
-Git commits save a snapshot of your project at a point in time.
+**Do I need to know Python to use this app day-to-day?**
+No. Once it's set up, you interact with it entirely through your web browser. You'd only need Python knowledge to customize the code itself.
 
-1. Initialize Git in the project (only needed once):
+**Do I need an OpenAI account?**
+Only for the AI-assisted writing features. The blog itself (writing, publishing, browsing, searching posts) works without one.
 
-   ```bash
-   git init
-   ```
+**Is my data private?**
+Your posts are stored locally in a SQLite file (`data/blog.db`) on your own computer - nothing is sent anywhere except the specific content you submit to OpenAI when you use an AI feature.
 
-2. Check what's changed:
+**Can other people on my network see my blog?**
+By default, `HOST=127.0.0.1` restricts access to your own computer only. Changing this (see Security Recommendations) would expose it to your network or the internet - don't do this without adding authentication first.
 
-   ```bash
-   git status
-   ```
+**How do I stop the server?**
+Click into the terminal window running it and press `Ctrl+C`. Closing the terminal window also stops it.
 
-3. Stage all changed files:
-
-   ```bash
-   git add .
-   ```
-
-4. Commit with a descriptive message:
-
-   ```bash
-   git commit -m "Add reading list feature"
-   ```
-
-**Expected output:**
-
-```
-[main a1b2c3d] Add reading list feature
- 3 files changed, 45 insertions(+), 2 deletions(-)
-```
-
-You can ask Claude Code to write your commit message too: `claude` then `"Write a concise commit message summarizing my current uncommitted changes."`
-
-To connect this to GitHub (optional): create a new empty repository on **https://github.com/new**, then run the two commands GitHub shows you under "...or push an existing repository from the command line".
+**Can I run this on Linux?**
+Yes - follow the macOS instructions; the commands (`python3`, `source .venv/bin/activate`) are identical on Linux.
 
 ---
 
-## 21. Updating Dependencies
+## Common Mistakes
 
-To check which packages have newer versions available:
-
-```bash
-pip list --outdated
-```
-
-To update a single package (with your virtual environment activated):
-
-```bash
-pip install --upgrade fastapi
-```
-
-After upgrading, update the version number in `requirements.txt` and `pyproject.toml` to match, then re-run the test suite to make sure everything still works:
-
-```bash
-pytest
-```
-
-You can also ask Claude Code to do this for you: `"Check requirements.txt for outdated packages and update them, then run the tests to confirm nothing broke."`
+- **Forgetting to activate the virtual environment** before running `pip install` or `python run.py` - you'll either get "module not found" errors or install packages to the wrong place. Look for `(.venv)` in your prompt.
+- **Editing `.env` while the app is running and expecting it to update instantly** - you must restart the app for `.env` changes to take effect.
+- **Committing `.env` to Git** - it's git-ignored by default for a reason; never remove it from `.gitignore`.
+- **Using `python` instead of `python3` on macOS outside a virtual environment** - leads to "command not found" or the wrong Python version being used.
+- **Running commands from the wrong folder** - always work from the project root (the folder containing `run.py`), which VS Code's integrated terminal does automatically if you opened the project folder correctly.
+- **Pasting an API key with extra quotes or spaces** - write it as `OPENAI_API_KEY=sk-...` with no quotation marks.
 
 ---
 
-## 22. Common Errors
+## Security Recommendations
 
-| Error message | Likely cause | Fix |
-|---|---|---|
-| `ModuleNotFoundError: No module named 'fastapi'` | Virtual environment not activated, or dependencies not installed | Run the activation command from [Section 10](#10-activating-the-virtual-environment), then `pip install -r requirements.txt` |
-| `command not found: python` (macOS) | macOS uses `python3`, not `python` | Use `python3` instead of `python` |
-| `'python' is not recognized as an internal or external command` (Windows) | Python wasn't added to PATH during install | Reinstall Python and check "Add python.exe to PATH" ([Section 1](#1-installing-python)) |
-| `Address already in use` / port 8000 busy | Another program (or a previous run of this app) is using port 8000 | Stop the other process, or change `PORT=8000` to `PORT=8001` in `.env` |
-| AI buttons show "OPENAI_API_KEY is not configured" | No API key set in `.env` | Follow [Section 13](#13-obtaining-api-keys) |
-| AI buttons show a 502 error | OpenAI API request failed (bad key, no billing credit, network issue) | Check your key and billing status at platform.openai.com |
-| `git: command not found` | Git isn't installed | Follow [Section 3](#3-installing-git) |
-| Terminal shows `(.venv)` is missing after reopening VS Code | Virtual environments don't stay activated between terminal sessions | Re-run the activation command each time you open a new terminal |
-| `sqlite3.OperationalError: unable to open database file` | The `data/` folder is missing or not writable | Make sure a `data/` folder exists at the project root; it's created automatically on first run |
+- **Never commit your `.env` file or your OpenAI API key** to Git, a public repository, or anywhere else. Treat it like a password.
+- **This app currently has no login/authentication** on the dashboard, editor, or the API endpoints that create/edit/delete content. It's built for local, personal use. Do not expose it to the public internet or an untrusted network (e.g. by changing `HOST` to `0.0.0.0` or deploying it to a public server) without adding an authentication layer first.
+- **Rotate your OpenAI API key** if you ever suspect it was exposed (e.g. accidentally committed to Git) - you can revoke and regenerate it from the OpenAI dashboard.
+- **Change `SECRET_KEY`** to a long, random value before any shared or production use, even though it isn't currently used for sessions - it's good hygiene to not leave defaults in place.
+- **Set a spending limit on your OpenAI account** if you're experimenting with the AI features, to avoid unexpected charges.
 
 ---
 
-## 23. Troubleshooting
+## Next Learning Steps
 
-**The page loads but looks unstyled (no colors, plain text).**
-Your browser may be caching an old version. Hard-refresh with `Ctrl+Shift+R` (Windows) or `Cmd+Shift+R` (macOS), and confirm the server terminal shows no errors about `/static/` files.
+Once you're comfortable running the app, here's a suggested path if you want to go deeper:
 
-**Changes to templates or Python code don't appear.**
-The server auto-reloads when `DEBUG=true` in `.env` (the default). If you changed `.env` itself, you must restart the server (`Ctrl+C`, then run it again) for the new settings to take effect.
+1. **Python basics** - if code in `app/` looks unfamiliar, free resources like [Python's official tutorial](https://docs.python.org/3/tutorial/) or [Automate the Boring Stuff](https://automatetheboringstuff.com/) are good starting points.
+2. **FastAPI fundamentals** - the [official FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) closely matches the patterns used throughout `app/routers/`.
+3. **SQLAlchemy (the database layer)** - read through `app/models.py` and `app/crud.py` alongside the [SQLAlchemy ORM tutorial](https://docs.sqlalchemy.org/en/20/orm/quickstart.html).
+4. **Git and GitHub** - learn to commit and push your own changes with [GitHub's Git handbook](https://docs.github.com/en/get-started/using-git/about-git).
+5. **Try customizing the app** - small first projects: add an "About" page, add a dark-mode toggle to a page that doesn't have one yet, or add a new AI-assisted feature by following the pattern in `app/ai/prompts.py` and `app/ai/service.py`.
 
-**I get a `422 Unprocessable Entity` error saving a post.**
-This usually means a required field (like the title) is empty. Check the browser's developer console (`F12` -> **Console** tab) for the exact validation error returned by the API.
-
-**Nothing happens when I click an AI Tools button.**
-Open your browser's developer console (`F12`) and check the **Console** and **Network** tabs for errors. Common causes: missing/invalid API key, or no internet connection.
-
-**`pytest` fails with database-related errors.**
-Make sure you're running `pytest` from the project root (`ai-blog/`), not from inside `tests/` or `app/`.
-
-**Still stuck?** Paste the exact error message into Claude Code and ask it to help you diagnose the issue - see [Section 18](#18-using-claude-code-to-debug).
-
----
-
-## 24. Project Architecture
-
-```
-Browser (HTML / CSS / JS)
-        │
-        │  HTTP requests
-        ▼
-FastAPI app (app/main.py)
-        │
-        ├── Page routes (app/routers/pages.py) ──► Jinja2 templates (app/templates/)
-        │
-        ├── JSON API routes:
-        │     ├── app/routers/posts.py
-        │     ├── app/routers/categories.py
-        │     ├── app/routers/tags.py
-        │     └── app/routers/ai.py ──► app/ai/service.py ──► app/ai/client.py ──► OpenAI Responses API
-        │
-        ▼
-app/crud.py  (all database queries)
-        │
-        ▼
-app/models.py (SQLAlchemy ORM)  ◄──►  SQLite file (data/blog.db)
-```
-
-**Key design decisions:**
-
-- **Server-rendered pages + a JSON API, side by side.** Public pages (`/`, `/post/<slug>`) are rendered on the server for fast loads and good SEO. The dashboard and editor are JavaScript-driven single pages that talk to the same JSON API (`/api/...`), which you can also use from `curl`, mobile apps, or other tools.
-- **One place for database logic.** All queries live in `app/crud.py`. Routers never write raw SQLAlchemy queries themselves - this keeps the codebase easy for both humans and Claude Code to navigate.
-- **One place for AI logic.** All OpenAI calls go through `app/ai/client.py`. If you ever want to switch models, add retries, or add caching, that's the only file that needs to change.
-- **No frontend build step.** Plain HTML, CSS, and JavaScript are served directly - there's no `npm run build`, no bundler, and no compiled output to keep in sync.
-
----
-
-## 25. Frequently Asked Questions
-
-**Do I need to know Python to use this project?**
-No - you can run it, use it, and even ask Claude Code to make changes for you without writing code yourself. Understanding Python will help you review Claude Code's suggestions more confidently, though.
-
-**Is my blog data private?**
-Yes. Everything is stored locally in `data/blog.db` on your own computer unless you deploy it to a server yourself. Only the text you explicitly send to an AI Tools button is sent to OpenAI.
-
-**Can I use a different AI provider instead of OpenAI?**
-Yes, but it requires code changes. Everything AI-related is isolated in `app/ai/client.py` and `app/ai/service.py` - ask Claude Code to help you adapt these files to a different provider's SDK.
-
-**Can I deploy this somewhere other than my own computer?**
-Yes. Any host that can run a Python/FastAPI application works (e.g. a VPS, Render, Railway, Fly.io). For production use, also change `SECRET_KEY` in `.env` to a long random value and consider switching `DATABASE_URL` to a more robust database if you expect heavy concurrent writes.
-
-**Why SQLite instead of PostgreSQL/MySQL?**
-SQLite requires no separate server process, no installation, and no configuration - ideal for a personal blog or for learning. The database logic is centralized in `app/crud.py` and `app/database.py`, so migrating to another database later is a contained change.
-
-**What does "Responses API" mean, and why not "Chat Completions"?**
-The Responses API is OpenAI's newer, unified API for generating model output (`client.responses.create`). This project uses it exclusively, per its technical requirements - see `app/ai/client.py`.
-
-**How much does the AI API cost to use?**
-It depends on usage and the model configured in `.env` (`OPENAI_MODEL`, default `gpt-4o-mini`). Check current pricing at **https://openai.com/api/pricing/**. You can monitor your spending at **https://platform.openai.com/usage**.
-
----
-
-## 26. Recommended Next Steps
-
-Once you're comfortable running the app, try these with Claude Code to deepen your understanding:
-
-1. **Explain the codebase.** Ask: `"Explain how a request to POST /api/posts flows through this codebase, from the router to the database."`
-2. **Add a small feature.** Try adding a "like" counter to posts, or a "related posts" section on the post view page.
-3. **Write a new test.** Ask Claude Code to add a test for an edge case you're curious about, e.g. "What happens if I create a category with a duplicate name?"
-4. **Explore the AI prompts.** Open `app/ai/prompts.py` and experiment with tweaking the tone or structure of the generated articles.
-5. **Customize the design.** Edit `app/static/css/style.css` and `app/static/css/dark-mode.css` to change the color palette (see the `:root` custom properties at the top of `style.css`).
-6. **Learn Git branching.** Ask Claude Code to explain `git branch` and `git checkout -b`, then practice making changes on a separate branch before merging them.
-7. **Read the README.** [`README.md`](README.md) has a more concise technical reference once you're past the beginner stage.
-
-Good luck, and enjoy building with Claude Code!
+Good luck, and enjoy building with your new blog!

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container dashboard">
+    <div class="dashboard-header">
+        <div>
+            <h1>Dashboard</h1>
+            <p class="text-muted">Manage every post, published or draft.</p>
+        </div>
+        <a href="/editor" class="btn btn-primary">+ New Post</a>
+    </div>
+
+    <div class="dashboard-toolbar">
+        <input
+            type="search"
+            id="dashboard-search"
+            class="input"
+            placeholder="Search by title or content..."
+        >
+        <select id="dashboard-status-filter" class="filter-select">
+            <option value="all">All statuses</option>
+            <option value="published">Published</option>
+            <option value="draft">Drafts</option>
+        </select>
+    </div>
+
+    <div id="dashboard-stats" class="dashboard-stats"></div>
+
+    <div class="table-wrapper">
+        <table class="posts-table" id="posts-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Updated</th>
+                    <th class="actions-col">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="posts-table-body">
+                <tr><td colspan="5" class="table-loading">Loading posts…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <nav class="pagination" id="dashboard-pagination" aria-label="Pagination"></nav>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

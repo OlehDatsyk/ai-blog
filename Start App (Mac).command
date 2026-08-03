@@ -1,17 +1,18 @@
 #!/bin/bash
-# ==============================================================
-#  AI Blog — macOS Startup Script
-# ==============================================================
+# ==================================================================
+#  AI Blog - macOS Startup Script
+# ==================================================================
 #  Double-click this file in Finder to set up (if needed) and
-#  launch the AI Blog application. Safe to run repeatedly.
+#  launch AI Blog. Safe to run repeatedly.
 #
 #  If macOS blocks this the first time ("unidentified developer"),
-#  right-click the file, choose "Open", then confirm.
-# ==============================================================
+#  right-click the file, choose "Open", then confirm "Open" again.
+#  See INSTRUCTION.md for full setup help.
+# ==================================================================
 
 set -u
 
-# --- Move to the folder this script lives in ------------------------------
+# --- Move to the folder this script lives in --------------------------------
 cd "$(dirname "$0")"
 
 echo ""
@@ -20,7 +21,7 @@ echo "  AI Blog - Starting Up"
 echo "================================================"
 echo ""
 
-# --- Step 1: Check Python is installed -------------------------------------
+# --- Step 1: Check Python is installed ---------------------------------------
 echo "[1/6] Checking for Python..."
 if command -v python3 >/dev/null 2>&1; then
     PYTHON_BIN="python3"
@@ -28,16 +29,17 @@ else
     echo ""
     echo "[ERROR] Python 3 was not found on your system."
     echo "Please install Python 3.11 or newer from https://www.python.org/downloads/"
-    echo "See INSTRUCTION.md, Section 1, for a full walkthrough."
+    echo "See INSTRUCTION.md, Section 2, for a full walkthrough."
     echo ""
     read -n 1 -s -r -p "Press any key to close this window..."
+    echo ""
     exit 1
 fi
 "$PYTHON_BIN" --version
 echo "  Python found."
 echo ""
 
-# --- Step 2: Create virtual environment if missing ---------------------------
+# --- Step 2: Create virtual environment if missing -----------------------------
 echo "[2/6] Checking for virtual environment..."
 if [ ! -f ".venv/bin/activate" ]; then
     echo "  No virtual environment found. Creating one now..."
@@ -45,9 +47,10 @@ if [ ! -f ".venv/bin/activate" ]; then
     if [ $? -ne 0 ]; then
         echo ""
         echo "[ERROR] Failed to create the virtual environment."
-        echo "See INSTRUCTION.md, Section 9, for troubleshooting."
+        echo "See INSTRUCTION.md, Troubleshooting section, for help."
         echo ""
         read -n 1 -s -r -p "Press any key to close this window..."
+        echo ""
         exit 1
     fi
     echo "  Virtual environment created."
@@ -56,21 +59,23 @@ else
 fi
 echo ""
 
-# --- Step 3: Activate the virtual environment ---------------------------------
+# --- Step 3: Activate the virtual environment -----------------------------------
 echo "[3/6] Activating virtual environment..."
 # shellcheck disable=SC1091
 source ".venv/bin/activate"
 if [ $? -ne 0 ]; then
     echo ""
     echo "[ERROR] Failed to activate the virtual environment."
+    echo "Try deleting the .venv folder and running this script again."
     echo ""
     read -n 1 -s -r -p "Press any key to close this window..."
+    echo ""
     exit 1
 fi
 echo "  Virtual environment activated."
 echo ""
 
-# --- Step 4: Install dependencies if needed --------------------------------------
+# --- Step 4: Install dependencies if needed ---------------------------------------
 echo "[4/6] Checking dependencies..."
 if ! python -c "import fastapi" >/dev/null 2>&1; then
     echo "  Installing dependencies from requirements.txt - this may take a minute..."
@@ -78,9 +83,10 @@ if ! python -c "import fastapi" >/dev/null 2>&1; then
     if [ $? -ne 0 ]; then
         echo ""
         echo "[ERROR] Failed to install dependencies."
-        echo "Check your internet connection and see INSTRUCTION.md, Section 11."
+        echo "Check your internet connection and see INSTRUCTION.md, Troubleshooting."
         echo ""
         read -n 1 -s -r -p "Press any key to close this window..."
+        echo ""
         exit 1
     fi
     echo "  Dependencies installed."
@@ -89,7 +95,7 @@ else
 fi
 echo ""
 
-# --- Step 5: Create missing folders and check .env ---------------------------------
+# --- Step 5: Check for folders and .env configuration -------------------------------
 echo "[5/6] Checking folders and configuration..."
 if [ ! -d "data" ]; then
     mkdir -p "data"
@@ -101,13 +107,11 @@ if [ ! -f ".env" ]; then
     echo "================================================"
     echo "  [NOTICE] No .env file found."
     echo "================================================"
-    echo "  The app will still start, but AI features will"
-    echo "  not work until you configure your OpenAI API key."
+    echo "  The app can still start, but AI features will"
+    echo "  not work until you create a .env file."
     echo ""
-    echo "  To fix this:"
-    echo "    1. Copy .env.example to .env"
-    echo "    2. Open .env and add your OPENAI_API_KEY"
-    echo "  See INSTRUCTION.md, Sections 12-13, for details."
+    echo "  See INSTRUCTION.md, Section 11, to create one"
+    echo "  and add your OPENAI_API_KEY."
     echo "================================================"
     echo ""
 else
@@ -115,7 +119,7 @@ else
 fi
 echo ""
 
-# --- Step 6: Start the application -------------------------------------------------
+# --- Step 6: Start the application ---------------------------------------------------
 echo "[6/6] Starting AI Blog..."
 echo ""
 echo "================================================"
@@ -131,11 +135,12 @@ if [ $EXIT_CODE -ne 0 ]; then
     echo ""
     echo "================================================"
     echo "  [ERROR] The application exited with an error."
-    echo "  Scroll up to see the full error message."
-    echo "  See INSTRUCTION.md, Sections 22-23, for help."
+    echo "  Scroll up to see the full error message, or"
+    echo "  check INSTRUCTION.md, Troubleshooting section."
     echo "================================================"
     echo ""
     read -n 1 -s -r -p "Press any key to close this window..."
+    echo ""
 else
     echo ""
     echo "AI Blog stopped. You can close this window."
