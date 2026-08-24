@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ post.seo_title or post.title }} — {{ app_name }}{% endblock %}
+{% block title %}{{ post.seo_title or post.title }} - {{ app_name }}{% endblock %}
 {% block meta_description %}{{ post.seo_description or post.excerpt or "" }}{% endblock %}
 
 {% block extra_head %}
@@ -43,13 +43,13 @@
     <nav class="post-view-nav">
         {% if previous_post %}
         <a href="/post/{{ previous_post.slug }}" class="post-nav-link post-nav-prev">
-            <span class="post-nav-label">← Previous</span>
+            <span class="post-nav-label"><- Previous</span>
             <span class="post-nav-title">{{ previous_post.title }}</span>
         </a>
         {% else %}<span></span>{% endif %}
         {% if next_post %}
         <a href="/post/{{ next_post.slug }}" class="post-nav-link post-nav-next">
-            <span class="post-nav-label">Next →</span>
+            <span class="post-nav-label">Next -></span>
             <span class="post-nav-title">{{ next_post.title }}</span>
         </a>
         {% endif %}

@@ -58,7 +58,7 @@ async function loadCategories(selectedId) {
                         `<option value="${c.id}" ${String(c.id) === String(selectedId) ? "selected" : ""}>${escapeHtml(c.name)}</option>`
                 )
                 .join("") +
-            '<option value="__new__">+ Create new category…</option>';
+            '<option value="__new__">+ Create new category...</option>';
     } catch (err) {
         showToast(`Could not load categories: ${err.message}`, "error");
     }
@@ -135,7 +135,7 @@ async function savePost() {
     }
 
     els.saveBtn.disabled = true;
-    els.saveStatus.textContent = "Saving…";
+    els.saveStatus.textContent = "Saving...";
 
     try {
         let post;

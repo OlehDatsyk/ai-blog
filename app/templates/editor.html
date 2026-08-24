@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{% if post_id %}Edit Post{% else %}New Post{% endif %} — {{ app_name }}{% endblock %}
+{% block title %}{% if post_id %}Edit Post{% else %}New Post{% endif %} - {{ app_name }}{% endblock %}
 
 {% block content %}
 <section class="container editor-page" data-post-id="{{ post_id or '' }}">

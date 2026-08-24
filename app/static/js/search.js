@@ -39,7 +39,7 @@ async function runSearch(query) {
         return;
     }
 
-    status.textContent = "Searching…";
+    status.textContent = "Searching...";
     resultsContainer.innerHTML = "";
 
     try {

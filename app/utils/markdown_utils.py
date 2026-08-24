@@ -65,7 +65,7 @@ def make_excerpt(source: str, max_chars: int = 220) -> str:
     if len(plain) <= max_chars:
         return plain
     truncated = plain[:max_chars].rsplit(" ", 1)[0]
-    return f"{truncated}…"
+    return f"{truncated}..."
 
 
 def estimate_reading_time(source: str, words_per_minute: int = 200) -> int:

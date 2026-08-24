@@ -35,7 +35,7 @@ function renderTableRows(posts) {
         .map((post) => {
             const statusClass = post.is_published ? "status-published" : "status-draft";
             const statusText = post.is_published ? "Published" : "Draft";
-            const categoryName = post.category ? escapeHtml(post.category.name) : "—";
+            const categoryName = post.category ? escapeHtml(post.category.name) : "-";
             return `
                 <tr>
                     <td><a href="/editor/${post.id}">${escapeHtml(post.title)}</a></td>
@@ -70,9 +70,9 @@ function renderPagination(page, pages) {
         return;
     }
     nav.innerHTML = `
-        <button class="btn btn-ghost" id="dash-prev" ${page <= 1 ? "disabled" : ""}>← Previous</button>
+        <button class="btn btn-ghost" id="dash-prev" ${page <= 1 ? "disabled" : ""}><- Previous</button>
         <span class="pagination-status">Page ${page} of ${pages}</span>
-        <button class="btn btn-ghost" id="dash-next" ${page >= pages ? "disabled" : ""}>Next →</button>
+        <button class="btn btn-ghost" id="dash-next" ${page >= pages ? "disabled" : ""}>Next -></button>
     `;
     const prevBtn = document.getElementById("dash-prev");
     const nextBtn = document.getElementById("dash-next");
@@ -82,7 +82,7 @@ function renderPagination(page, pages) {
 
 async function loadDashboardPosts() {
     const tbody = document.getElementById("posts-table-body");
-    tbody.innerHTML = '<tr><td colspan="5" class="table-loading">Loading posts…</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" class="table-loading">Loading posts...</td></tr>';
 
     const params = new URLSearchParams({
         page: String(dashboardState.page),

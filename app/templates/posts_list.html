@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ app_name }} — Home{% endblock %}
+{% block title %}{{ app_name }} - Home{% endblock %}
 {% block meta_description %}Read the latest posts on {{ app_name }}.{% endblock %}
 
 {% block content %}
@@ -43,11 +43,11 @@
 
     <nav class="pagination" aria-label="Pagination">
         {% if page > 1 %}
-        <a class="btn btn-ghost" href="?page={{ page - 1 }}{% if active_category %}&category={{ active_category }}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}">← Previous</a>
+        <a class="btn btn-ghost" href="?page={{ page - 1 }}{% if active_category %}&category={{ active_category }}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}"><- Previous</a>
         {% endif %}
         <span class="pagination-status">Page {{ page }} of {{ pages }} ({{ total }} posts)</span>
         {% if page < pages %}
-        <a class="btn btn-ghost" href="?page={{ page + 1 }}{% if active_category %}&category={{ active_category }}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}">Next →</a>
+        <a class="btn btn-ghost" href="?page={{ page + 1 }}{% if active_category %}&category={{ active_category }}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}">Next -></a>
         {% endif %}
     </nav>
     {% else %}

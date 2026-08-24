@@ -12,9 +12,9 @@ title AI Blog - Startup
 setlocal enabledelayedexpansion
 
 echo.
-echo ================================================
-echo   AI Blog - Starting Up
-echo ================================================
+echo ===================================================
+echo   AI Blog - Starting Up (Was made by Oleh Datsyk)
+echo ===================================================
 echo.
 
 REM --- Move to the folder this script lives in -----------------------

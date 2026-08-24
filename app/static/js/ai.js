@@ -22,7 +22,7 @@ function openAiModal(title) {
     els.body.innerHTML = `
         <div class="modal-loading">
             <span class="spinner" aria-hidden="true"></span>
-            <span>Thinking with AI…</span>
+            <span>Thinking with AI...</span>
         </div>
     `;
     els.modal.classList.remove("hidden");
@@ -102,7 +102,7 @@ function handleGenerateArticle() {
             .map((k) => k.trim())
             .filter(Boolean);
 
-        setAiModalContent('<div class="modal-loading"><span class="spinner"></span><span>Writing your article…</span></div>');
+        setAiModalContent('<div class="modal-loading"><span class="spinner"></span><span>Writing your article...</span></div>');
         try {
             const result = await apiRequest("/ai/generate-article", {
                 method: "POST",
