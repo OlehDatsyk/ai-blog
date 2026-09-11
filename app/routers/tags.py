@@ -31,7 +31,7 @@ def get_tag(tag_id: int, db: Session = Depends(get_db)) -> schemas.TagRead:
     return tag
 
 
-@router.delete("/{tag_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/{tag_id}", status_code=status.HTTP_204_NO_CONTENT, response_model=None)
 def delete_tag(tag_id: int, db: Session = Depends(get_db)) -> None:
     """Delete a tag and remove it from any posts."""
     tag = crud.get_tag(db, tag_id)

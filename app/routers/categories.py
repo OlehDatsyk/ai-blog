@@ -44,7 +44,7 @@ def update_category(
     return crud.update_category(db, category, payload)
 
 
-@router.delete("/{category_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/{category_id}", status_code=status.HTTP_204_NO_CONTENT, response_model=None)
 def delete_category(category_id: int, db: Session = Depends(get_db)) -> None:
     """Delete a category. Posts referencing it will have their category unset."""
     category = crud.get_category(db, category_id)

@@ -82,7 +82,7 @@ def update_post(
     return crud.update_post(db, post, payload)
 
 
-@router.delete("/{post_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/{post_id}", status_code=status.HTTP_204_NO_CONTENT, response_model=None)
 def delete_post(post_id: int, db: Session = Depends(get_db)) -> None:
     """Permanently delete a post."""
     post = crud.get_post(db, post_id)
