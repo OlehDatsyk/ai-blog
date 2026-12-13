@@ -1,5 +1,9 @@
 # AI Blog
 
+> **Live demo:** [ai-blog-kt65.onrender.com](https://ai-blog-kt65.onrender.com) · **Repository:** [OlehDatsyk/ai-blog](https://github.com/OlehDatsyk/ai-blog)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 An AI-powered blogging platform built with **FastAPI**, **SQLite**, **Markdown**, and the **OpenAI Responses API**.
 
 Write, edit, and publish blog posts with AI assistance for drafting articles, improving writing, fixing grammar, generating SEO metadata, titles, summaries, and tags - all from a clean, responsive, dark-mode-capable dashboard.
