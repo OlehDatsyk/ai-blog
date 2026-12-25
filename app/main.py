@@ -71,6 +71,7 @@ def create_app() -> FastAPI:
         if request.url.path.startswith("/api"):
             return JSONResponse(status_code=404, content={"detail": "Not found"})
         return templates.TemplateResponse(
+            request,
             "404.html",
             {"request": request, "app_name": settings.app_name},
             status_code=status.HTTP_404_NOT_FOUND,
