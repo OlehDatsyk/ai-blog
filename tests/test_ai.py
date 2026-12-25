@@ -11,12 +11,17 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.ai import client as ai_client
+from app.ai import prompts
 from app.ai.client import AIConfigurationError
 
 
 def test_generate_article_success(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    title_prompt = prompts.generate_title_from_topic_prompt("Python best practices")
+
     def fake_generate_text(*, instructions, input_text, temperature=0.7):
-        if "title" in input_text.lower():
+        # Match the title prompt exactly: the article prompt also mentions
+        # "title" ("the title is generated separately").
+        if input_text == title_prompt:
             return "10 Tips for Better Python Code"
         return "## Introduction\n\nThis is a generated article body."
 
