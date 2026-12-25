@@ -168,6 +168,7 @@ pytest
 ```
 
 Tests use a temporary, isolated SQLite database per test session and mock all OpenAI API calls - no network access or API key is required to run the suite.
+GitHub Actions runs the suite on every push to `main` and every pull request.
 
 ## API Overview
 
