@@ -65,34 +65,34 @@ def home(
         "active_category": category,
         "active_tag": tag,
     }
-    return templates.TemplateResponse("posts_list.html", context)
+    return templates.TemplateResponse(request, "posts_list.html", context)
 
 
 @router.get("/dashboard", response_class=HTMLResponse)
 def dashboard(request: Request) -> HTMLResponse:
     """Author dashboard: manage all posts (published and drafts)."""
-    return templates.TemplateResponse("dashboard.html", _base_context(request))
+    return templates.TemplateResponse(request, "dashboard.html", _base_context(request))
 
 
 @router.get("/editor", response_class=HTMLResponse)
 def editor_new(request: Request) -> HTMLResponse:
     """Post editor for creating a brand new post."""
     context = {**_base_context(request), "post_id": None}
-    return templates.TemplateResponse("editor.html", context)
+    return templates.TemplateResponse(request, "editor.html", context)
 
 
 @router.get("/editor/{post_id}", response_class=HTMLResponse)
 def editor_edit(request: Request, post_id: int) -> HTMLResponse:
     """Post editor for editing an existing post."""
     context = {**_base_context(request), "post_id": post_id}
-    return templates.TemplateResponse("editor.html", context)
+    return templates.TemplateResponse(request, "editor.html", context)
 
 
 @router.get("/search", response_class=HTMLResponse)
 def search_page(request: Request, q: str | None = Query(default=None)) -> HTMLResponse:
     """Search results page. Actual searching happens client-side via the API."""
     context = {**_base_context(request), "query": q or ""}
-    return templates.TemplateResponse("search.html", context)
+    return templates.TemplateResponse(request, "search.html", context)
 
 
 @router.get("/post/{slug}", response_class=HTMLResponse)
@@ -101,7 +101,7 @@ def view_post(request: Request, slug: str, db: Session = Depends(get_db)) -> HTM
     post = crud.get_post_by_slug(db, slug)
     if post is None or not post.is_published:
         context = {**_base_context(request)}
-        return templates.TemplateResponse("404.html", context, status_code=404)
+        return templates.TemplateResponse(request, "404.html", context, status_code=404)
 
     previous_post, next_post = crud.get_adjacent_posts(db, post)
     context = {
@@ -110,4 +110,4 @@ def view_post(request: Request, slug: str, db: Session = Depends(get_db)) -> HTM
         "previous_post": previous_post,
         "next_post": next_post,
     }
-    return templates.TemplateResponse("post.html", context)
+    return templates.TemplateResponse(request, "post.html", context)
